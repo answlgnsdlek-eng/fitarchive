@@ -174,7 +174,8 @@ def related_guides(ep: dict, gs: list[dict]) -> list[dict]:
             "winter-shoes": ["부츠", "로퍼", "더비", "신발"], "muffler-tie": ["머플러"], "pants-fit": ["슬랙스", "데님", "코듀로이", "팬츠", "바지"],
             "color-combo": ["네이비", "그레이", "브라운", "컬러", "블랙"], "winter-layering": ["레이어드", "출근"], "outer-guide": ["아우터", "피코트"], "mustang-guide": ["무스탕", "시어링"], "beanie-gloves": ["비니", "장갑"],
             "year-end-party-look": ["연말", "송년", "모임", "파티", "데이트", "크리스마스"], "outer-care": ["관리", "세탁", "보관"],
-            "winter-wedding-guest": ["하객", "결혼식", "웨딩", "수트", "정장"], "fleece-styling": ["플리스", "후리스", "보아", "집업"]}
+            "winter-wedding-guest": ["하객", "결혼식", "웨딩", "수트", "정장"], "fleece-styling": ["플리스", "후리스", "보아", "집업"],
+            "winter-denim": ["데님", "청바지", "진청", "연청", "생지"], "winter-interview-look": ["면접", "블레이저", "비즈니스", "오피스", "셔츠"]}
     hit = [g for g in gs if any(k in text for k in keys.get(g["slug"], []))]
     for g in gs:
         if len(hit) >= 2:
