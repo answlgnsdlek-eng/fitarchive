@@ -96,6 +96,103 @@ def actions() -> str:
             f'<a class="btn ig" href="{IG}" target="_blank" rel="noopener">인스타 팔로우 @fit.archive.kr</a></nav>')
 
 
+# --- 룩 설명 문장 (12/11: 검색 노출용, plain 상품명으로 자동 작성) ---
+_CAT = {
+    "outer": "자켓 재킷 코트 숏패딩 롱코트 블루종 무스탕 파카 블레이저 패딩 피코트 푸퍼 롱패딩 트렌치 발마칸 맥코트 다운 바람막이 아노락 점퍼 윈드브레이커 코치자켓 덕다운 시어링 셰르파 트러커 봄버 보머 항공점퍼 레더자켓 코듀로이자켓 워크자켓 필드자켓 집업자켓".split(),
+    "top": "니트 셔츠 후드 후드티 후디 터틀넥 가디건 스웨트셔츠 롱슬리브 맨투맨 티셔츠 티 폴로 하프집업 후드집업 플리스 스웨터 롤넥 베스트 조끼 브이넥 크루넥 스웻셔츠 반목폴라 목폴라 폴라 모크넥 헨리넥 스웨트 니트티 집업 반팔".split(),
+    "bottom": "데님 팬츠 슬랙스 치노 카고 진 청바지 쇼츠 바지 와이드 조거 트라우저 진스".split(),
+    "shoes": "부츠 스니커즈 더비 로퍼 러닝화 워커 슈즈 워크부츠 첼시부츠 뮬 운동화 구두 옥스퍼드 클로그 첼시 하이탑 처카 왈라비 모카신 트레커 스니커 샌들 슬립온".split(),
+}
+_LIGHT = ("아이보리", "크림", "화이트", "베이지", "라이트", "오트밀", "에크루", "스카이", "연그레이", "샌드")
+_DARK = ("블랙", "네이비", "차콜", "다크", "브라운", "올리브", "버건디", "카키", "흑청")
+
+
+_ACC = "넥워머 장갑 비니 머플러 볼캡 캡 백 크로스백 토트백 백팩 숄더백 시계 안경 선글라스 게이터 목도리 벨트 양말 모자 버킷햇 스카프 귀마개 이어머프 반지 목걸이".split()
+
+
+def _cat(p: str) -> str:
+    last = p.split()[-1] if p.split() else p
+    if last in _ACC or last.endswith("백"):
+        return "acc"
+    for c, words in _CAT.items():
+        if last in words:
+            return c
+    for c, words in _CAT.items():
+        if any(w in p for w in words):
+            return c
+    return "acc"
+
+
+def _bat(w: str) -> int:
+    ch = w.rstrip()[-1:] if w else ""
+    if "가" <= ch <= "힣":
+        return (ord(ch) - 0xAC00) % 28
+    return 0
+
+
+def _j(w: str, a: str, b: str) -> str:  # a: 받침 있을 때, b: 없을 때
+    return w + (a if _bat(w) else b)
+
+
+def _ro(w: str) -> str:
+    t = _bat(w)
+    return w + ("으로" if t and t != 8 else "로")
+
+
+def _and(ws: list[str]) -> str:
+    if len(ws) == 1:
+        return ws[0]
+    return _j(ws[0], "과", "와") + " " + ws[1]
+
+
+def look_desc(L: dict, salt: str) -> str:
+    pl = [p.strip() for p in L.get("plain", []) if p and p.strip()]
+    if len(pl) < 2:
+        return ""
+    g = {"outer": [], "top": [], "bottom": [], "shoes": [], "acc": []}
+    for p in pl:
+        g[_cat(p)].append(p)
+    s = []
+    tops = g["top"][:2]
+    if g["outer"] and tops:
+        s.append(f'{_j(g["outer"][0], "을", "를")} 걸치고 안에는 {_j(_and(tops), "을", "를")} 입었어요.')
+    elif g["outer"]:
+        s.append(f'{_j(g["outer"][0], "이", "가")} 중심이 되는 코디예요.')
+    elif tops:
+        s.append(f'{_j(_and(tops), "을", "를")} 메인으로 입은 코디예요.')
+    if g["bottom"] and g["shoes"]:
+        s.append(f'하의는 {g["bottom"][0]}, 신발은 {_ro(g["shoes"][0])} 맞췄어요.')
+    elif g["bottom"]:
+        s.append(f'하의는 {_ro(g["bottom"][0])} 골랐어요.')
+    elif g["shoes"]:
+        s.append(f'신발은 {_ro(g["shoes"][0])} 맞췄어요.')
+    if g["acc"]:
+        s.append(f'{_j(_and(g["acc"][:2]), "을", "를")} 더해 마무리했어요.')
+    # 팁 한 줄
+    o = g["outer"][0] if g["outer"] else ""
+    t = tops[0] if tops else ""
+    b = g["bottom"][0] if g["bottom"] else ""
+    name = L.get("name", "")
+    tip = ""
+    if o and t and o.startswith(_DARK) and t.startswith(_LIGHT):
+        tip = "겉옷이 어두운 편이라 안쪽을 밝은 색으로 두면 얼굴 쪽이 환해 보여요."
+    elif o and any(k in o for k in ("롱", "코트", "발마칸", "트렌치")) and b and not any(k in b for k in ("와이드", "카고", "배기")):
+        tip = "롱 아우터는 하의를 일자핏으로 두면 다리가 길어 보여요."
+    elif o and any(k in o for k in ("숏", "블루종", "자켓", "재킷", "푸퍼")) and b and any(k in b for k in ("와이드", "카고", "배기")):
+        tip = "기장이 짧은 아우터라 통 넓은 하의와 위아래 비율이 잘 맞아요."
+    elif "스트릿" in name:
+        tip = "상의는 넉넉하게, 하의는 통 있게 가면 스트릿 느낌이 살아요."
+    elif all(x.startswith(_DARK) for x in (o, t, b) if x):
+        tip = "전체를 어두운 색으로 맞춰 차분하고, 신발이나 소품 하나로 포인트를 주기 좋아요."
+    else:
+        tips = ["색을 세 가지 안쪽으로 맞추면 따라 입기 쉬워요.",
+                "같은 톤 안에서 소재만 다르게 섞으면 밋밋하지 않아요.",
+                "아이템 하나만 바꿔 입어도 분위기가 꽤 달라져요."]
+        tip = tips[sum(map(ord, salt + name)) % len(tips)]
+    s.append(tip)
+    return " ".join(s)
+
+
 def look_html(L: dict, i: int, depth: int) -> str:
     up = "../" * depth
     def item(x):
@@ -107,10 +204,12 @@ def look_html(L: dict, i: int, depth: int) -> str:
     items = "".join(item(x) for x in L.get("items", []))
     nm = f'<div class="lname">{e(L["name"])}</div>' if L.get("name") else ""
     info = f'<div class="detail" style="font-size:13px">{e(L["info"])}</div>' if L.get("info") else ""
+    ds = look_desc(L, str(i))
+    dsh = f'<p class="detail" style="font-size:14px;line-height:1.6;margin:8px 0 0">{e(ds)}</p>' if ds else ""
     lk = e(L.get("label") or f"LOOK {i+1:02d}")
     return (f'<div class="look" id="look-{i+1}" style="scroll-margin-top:64px"><div class="lhead"><span class="lk">{lk}</span>{nm}{info}</div>'
             f'<img class="lphoto" src="{up}{e(L["img"])}" alt="{lk} {e(L.get("name",""))}" loading="lazy" width="600" height="750">'
-            f'<div class="items">{items}</div></div>')
+            f'{dsh}<div class="items">{items}</div></div>')
 
 
 def meta(ep: dict, depth: int) -> str:
@@ -237,6 +336,10 @@ def build() -> None:
     # detail pages
     (ROOT / "e").mkdir(exist_ok=True)
     for ep in eps:
+        if ep["id"][-1:] in "abc" and ep.get("kind") != "release":
+            for L in ep["looks"]:
+                if not L.get("plain") and L.get("items") and not any("·" in x.get("name", "") for x in L["items"]):
+                    L["plain"] = [x["name"] for x in L["items"]]
         names = ", ".join(L.get("name", "") for L in ep["looks"] if L.get("name"))
         n_items = sum(len(L.get("items", [])) for L in ep["looks"])
         desc = f'{ep["title"]}. {names}. 영상에 나온 아이템 {n_items}개 링크를 정리했습니다.'
