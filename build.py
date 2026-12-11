@@ -185,7 +185,7 @@ def look_desc(L: dict, salt: str) -> str:
     elif all(x.startswith(_DARK) for x in (o, t, b) if x):
         tip = "전체를 어두운 색으로 맞춰 차분하고, 신발이나 소품 하나로 포인트를 주기 좋아요."
     else:
-        tips = ["색을 세 가지 안쪽으로 맞추면 따라 입기 쉬워요.",
+        tips = ["아우터만 바꿔도 같은 이너로 다른 분위기를 낼 수 있어요.",
                 "같은 톤 안에서 소재만 다르게 섞으면 밋밋하지 않아요.",
                 "아이템 하나만 바꿔 입어도 분위기가 꽤 달라져요."]
         tip = tips[sum(map(ord, salt + name)) % len(tips)]
