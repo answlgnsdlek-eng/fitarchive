@@ -55,7 +55,7 @@ def head(title: str, desc: str, path: str, depth: int, image: str = "") -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{SITE}/{path}">
+<link rel="canonical" href="{SITE}/{path}"><link rel="alternate" type="application/rss+xml" title="핏 아카이브" href="{SITE}/rss.xml">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{path}">{og}
 <meta name="naver-site-verification" content="78101433fc5c0b9d9f14d94a218f4b3007ba4e0b">
@@ -380,9 +380,36 @@ def build() -> None:
         + '<p class="detail" style="margin-top:6px">매일 코디를 만들며 기준으로 삼는 원칙을 글로 정리했습니다. 옷을 고르고 입을 때 참고하세요.</p></div>'
         + guide_cards(guides, "../") + f"</article><footer>{FOOT}</footer></div></body></html>", encoding="utf-8")
     # sitemap
-    urls = [f"{SITE}/", f"{SITE}/about.html", f"{SITE}/privacy.html", f"{SITE}/g/"] + [f'{SITE}/g/{g["slug"]}.html' for g in guides] + [f'{SITE}/e/{ep["id"]}.html' for ep in eps]
+    newest = max([ep["date"] for ep in eps] + [str(g.get("date", "")) for g in guides if g.get("date")])
+    urls = ([(f"{SITE}/", newest), (f"{SITE}/about.html", ""), (f"{SITE}/privacy.html", ""), (f"{SITE}/g/", newest)]
+            + [(f'{SITE}/g/{g["slug"]}.html', str(g.get("date", ""))) for g in guides]
+            + [(f'{SITE}/e/{ep["id"]}.html', ep["date"]) for ep in eps])
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                      + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
+                                      + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls)
+                                      + "</urlset>\n", encoding="utf-8")
+    # rss (12/11: 네이버 서치어드바이저 RSS 제출용) — 최신 편·가이드 40개
+    from email.utils import format_datetime
+    from datetime import datetime, timezone, timedelta
+    KST = timezone(timedelta(hours=9))
+    def _pd(d, hh):
+        try:
+            return format_datetime(datetime.fromisoformat(str(d)[:10]).replace(hour=hh, tzinfo=KST))
+        except Exception:
+            return ""
+    feed = []
+    for ep in eps:
+        if ep["id"][-1:] not in "abc":
+            continue
+        txt = " ".join(look_desc(L, str(i)) for i, L in enumerate(ep["looks"]))[:300]
+        feed.append((ep["date"], f'{SITE}/e/{ep["id"]}.html', ep["title"], txt or ep["title"], _pd(ep["date"], 12)))
+    for g in guides:
+        feed.append((str(g.get("date", "")), f'{SITE}/g/{g["slug"]}.html', g["title"], g.get("desc", g["title"]), _pd(g.get("date", ""), 9)))
+    feed.sort(key=lambda x: x[0], reverse=True)
+    items = "".join(f"<item><title>{e(t)}</title><link>{u}</link><guid>{u}</guid><description>{e(dsc)}</description>"
+                    + (f"<pubDate>{pd}</pubDate>" if pd else "") + "</item>" for _, u, t, dsc, pd in feed[:40])
+    (ROOT / "rss.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>핏 아카이브</title>'
+                                  f'<link>{SITE}/</link><description>매일 남자 코디 2개와 아이템 링크</description><language>ko</language>'
+                                  + items + "</channel></rss>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     if ADS["client"]:
         (ROOT / "ads.txt").write_text(f'google.com, {ADS["client"].replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n', encoding="utf-8")
