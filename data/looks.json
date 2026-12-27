@@ -2,6 +2,67 @@
   "updated": "2026-11-19",
   "episodes": [
     {
+      "id": "20261228-n",
+      "date": "2026-12-28",
+      "kind": "release",
+      "title": "12월 넷째 주 신발 발매 소식",
+      "topic": "발매정보",
+      "looks": [
+        {
+          "label": "12.30 (수) 오전 10:00",
+          "name": "코르테이즈 × 나이키 샥스 R419 '블랙 앤 유니버시티 레드'",
+          "info": "249,000원 · 드로우(응모)",
+          "img": "img/20261228_n_1.jpg",
+          "items": [
+            {
+              "name": "나이키 SNKRS 앱 응모 페이지",
+              "shop": "나이키 SNKRS",
+              "url": "https://www.nike.com/kr/launch/t/shox-r419-corteiz-black-and-university-red"
+            }
+          ]
+        },
+        {
+          "label": "12.30 (수) 오전 10:00",
+          "name": "코르테이즈 × 나이키 의류 컬렉션 (크로스백 · 트랙 재킷 · 트랙 팬츠)",
+          "info": "245,000~299,000원 · SNKRS 발매",
+          "img": "img/20261228_n_2.jpg",
+          "items": [
+            {
+              "name": "나이키 SNKRS 앱 발매 페이지",
+              "shop": "나이키 SNKRS",
+              "url": "https://www.nike.com/kr/launch/t/nike-corteiz-apparel-collection-static"
+            }
+          ]
+        },
+        {
+          "label": "01.02 (토) 오전 10:00",
+          "name": "에어 조던 3 '블랙 앤 파이어 레드'",
+          "info": "329,000원 · SNKRS 발매",
+          "img": "img/20261228_n_3.jpg",
+          "items": [
+            {
+              "name": "나이키 SNKRS 앱 발매 페이지",
+              "shop": "나이키 SNKRS",
+              "url": "https://www.nike.com/kr/launch/t/air-jordan-3-black-and-fire-red"
+            }
+          ]
+        },
+        {
+          "label": "01.02 (토) 오전 10:00",
+          "name": "에어 조던 8 '블랙 앤 투어 옐로우'",
+          "info": "269,000원 · SNKRS 발매",
+          "img": "img/20261228_n_4.jpg",
+          "items": [
+            {
+              "name": "나이키 SNKRS 앱 발매 페이지",
+              "shop": "나이키 SNKRS",
+              "url": "https://www.nike.com/kr/launch/t/air-jordan-8-black-and-tour-yellow"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261217-a",
       "date": "2026-12-17",
       "title": "따라 입기 좋은 2026년 남자 겨울 코디 no.65",
