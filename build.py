@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import json
+import re as _re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -47,8 +48,10 @@ def rails() -> tuple[str, str]:
     return (f'<aside class="rail left">{l}</aside>' if l else "", f'<aside class="rail right">{r}</aside>' if r else "")
 
 
-def head(title: str, desc: str, path: str, depth: int, image: str = "") -> str:
+def head(title: str, desc: str, path: str, depth: int, image: str = "", thin: bool = False) -> str:
+    """thin=True: 직접 쓴 해설이 없는 짧은 페이지. 광고 코드를 빼고 구글 검색에서만 제외한다(네이버는 그대로)."""
     up = "../" * depth
+    ads = bool(ADS["client"]) and not thin
     og = f'<meta property="og:image" content="{SITE}/{e(image)}">' if image else ""
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
@@ -59,13 +62,14 @@ def head(title: str, desc: str, path: str, depth: int, image: str = "") -> str:
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{path}">{og}
 <meta name="naver-site-verification" content="78101433fc5c0b9d9f14d94a218f4b3007ba4e0b"><meta name="p:domain_verify" content="b65ed472f030c21521b21c7fb787d65a"/>
-{f'<meta name="google-adsense-account" content="{ADS["client"]}">' if ADS["client"] else ""}
-{f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS["client"]}" crossorigin="anonymous"></script>' if ADS["client"] else ""}
+{'<meta name="googlebot" content="noindex,follow">' if thin else ""}
+{f'<meta name="google-adsense-account" content="{ADS["client"]}">' if ads else ""}
+{f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS["client"]}" crossorigin="anonymous"></script>' if ads else ""}
 {f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID else ""}
 {FONTS}
 <link rel="stylesheet" href="{up}assets/style.css?v={CSS_V}">
 <style>:root{{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}body{{margin:0}}*{{box-sizing:border-box}}h1,h2,p{{margin:0}}img{{max-width:100%}}.ep h2 a{{color:inherit;text-decoration:none}}.detail{{font-size:14px;color:var(--muted);line-height:1.7}}.lname{{font-weight:700;font-size:14.5px;margin-bottom:2px}}.back{{display:flex;align-items:center;gap:6px;width:max-content;padding:9px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}}.topbar{{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding-block:8px;background:var(--bg)}}.rail{{display:none}}@media (min-width:1100px){{.rail{{display:block;position:fixed;top:120px;width:160px}}.rail.left{{left:calc(50% - 230px - 200px)}}.rail.right{{right:calc(50% - 230px - 200px)}}}}.adbox{{min-height:0}}.homebtn{{display:block;text-align:center;padding:14px 16px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;background:var(--chip);color:var(--chip-ink)}}</style>
-</head><body>{rails()[0]}{rails()[1]}<div class="wrap">"""
+</head><body>{"" if thin else rails()[0]}{"" if thin else rails()[1]}<div class="wrap">"""
 
 
 CONTACT = "fit.archive.kr@gmail.com"
@@ -193,7 +197,32 @@ def look_desc(L: dict, salt: str) -> str:
     return " ".join(s)
 
 
-def look_html(L: dict, i: int, depth: int) -> str:
+def load_note(ep_id: str) -> dict | None:
+    """data/notes/<편 id>.md — 직접 쓴 해설. 앞부분=도입, '## 1'~=룩별 설명, 그 밖의 '## 제목'=마무리 글."""
+    p = ROOT / "data" / "notes" / f"{ep_id}.md"
+    if not p.exists():
+        return None
+    parts = _re.split(r"(?m)^## (.+)$", p.read_text(encoding="utf-8"))
+    n = {"intro": parts[0].strip(), "looks": {}, "end": ""}
+    for h, b in zip(parts[1::2], parts[2::2]):
+        if h.strip().isdigit():
+            n["looks"][int(h)] = b.strip()
+        else:
+            n["end"] += f"## {h.strip()}\n\n{b.strip()}\n\n"
+    return n
+
+
+def first_sents(t: str, limit: int = 100) -> str:
+    """문장 중간에서 끊기지 않게 앞 문장만 남긴다."""
+    out = ""
+    for x in _re.split(r"(?<=[.!?])\s+", t):
+        if out and len(out) + len(x) > limit:
+            break
+        out = (out + " " + x).strip()
+    return out
+
+
+def look_html(L: dict, i: int, depth: int, note: str = "") -> str:
     up = "../" * depth
     def item(x):
         th = (f'<img class="th" src="{e(x["thumb"])}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="64">'
@@ -206,6 +235,8 @@ def look_html(L: dict, i: int, depth: int) -> str:
     info = f'<div class="detail" style="font-size:13px">{e(L["info"])}</div>' if L.get("info") else ""
     ds = look_desc(L, str(i))
     dsh = f'<p class="detail" style="font-size:14px;line-height:1.6;margin:8px 0 0">{e(ds)}</p>' if ds else ""
+    if note:
+        dsh = f'<div style="margin:10px 0 0">{md(note)}</div>'
     lk = e(L.get("label") or f"LOOK {i+1:02d}")
     return (f'<div class="look" id="look-{i+1}" style="scroll-margin-top:64px"><div class="lhead"><span class="lk">{lk}</span>{nm}{info}</div>'
             f'<img class="lphoto" src="{up}{e(L["img"])}" alt="{lk} {e(L.get("name",""))}" loading="lazy" width="600" height="750">'
@@ -218,8 +249,6 @@ def meta(ep: dict, depth: int) -> str:
     unit = "발매" if ep.get("kind") == "release" else "룩"
     return f'<div class="meta"><span>{fmt(ep["date"])} 공개</span><span>{unit} {len(ep["looks"])}개</span>{tp}{yt}</div>'
 
-
-import re as _re
 
 def load_guides() -> list[dict]:
     out = []
@@ -298,6 +327,8 @@ def build() -> None:
     data = json.loads((ROOT / "data" / "looks.json").read_text(encoding="utf-8"))
     eps = data["episodes"]
     guides = load_guides()
+    notes = {ep["id"]: n for ep in eps if (n := load_note(ep["id"]))}
+    noted = [ep for ep in eps if ep["id"] in notes]
     # index
     KIND = {"a": ("daily", "데일리"), "b": ("topic", "주제별"), "c": ("item", "아이템"), "f": ("feed", "피드"), "n": ("release", "발매")}
     tiles = []
@@ -319,6 +350,7 @@ def build() -> None:
                 '.srch{width:100%;font:inherit;font-size:14px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}'
                 '.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}'
                 '@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}'
+                '.hh{font-size:19px;margin:0}.note{display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none;min-width:0}'
                 '.tile{display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none;min-width:0}'
                 '.tim{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--line)}'
                 '.tim img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.tile:hover .tim img{transform:scale(1.03)}'
@@ -334,10 +366,13 @@ def build() -> None:
     body = (head("핏 아카이브 — 남자 코디 정보·아이템 링크", "매일 남자 코디 2개. 영상 속 코디 아이템 링크를 전부 정리했습니다.", "", 0,
                  eps[0]["looks"][0]["img"] if eps else "")
             + '<header><div class="logo" aria-hidden="true">FIT<br>ARCHIVE</div><h1>핏 아카이브</h1><p class="sub">매일 남자 코디 2개 · 영상 속 코디 정보는 전부 여기</p></header>'
-            + actions()
-            + GUIDE_CSS + GRID_CSS + '<section class="gtop" style="display:flex;flex-direction:column;gap:12px"><div class="label">코디 가이드</div>'
-            + guide_cards(guides[:3], "") + '<a class="more" href="g/">가이드 전체 보기 ›</a></section>'
-            + '<section style="display:flex;flex-direction:column;gap:12px"><div class="label">코디 정보 <span class="cnt"></span></div>'
+            + '<a class="homebtn" href="#looks">영상에 나온 코디·링크 찾기 ↓</a>' + actions()
+            + GUIDE_CSS + GRID_CSS + '<section class="gtop" style="display:flex;flex-direction:column;gap:12px"><h2 class="hh">코디 가이드</h2><p class="detail">옷을 고르고 입을 때 바로 쓸 수 있는 기준을 글로 정리했습니다. 전부 ' + str(len(guides)) + '편입니다.</p>'
+            + guide_cards(guides[:9], "") + '<a class="more" href="g/">가이드 전체 보기 ›</a></section>'
+            + '<section style="display:flex;flex-direction:column;gap:12px"><h2 class="hh">코디 해설</h2><p class="detail">많이 본 코디를 골라 왜 이렇게 입는지, 어느 날씨에 맞는지, 무엇으로 바꿔 입을 수 있는지 적었습니다.</p><div class="grid">'
+            + "".join(f'<a class="note" href="e/{e(ep["id"])}.html"><span class="tim"><img src="{e(ep["looks"][0]["img"])}" alt="{e(ep["title"])}" loading="lazy" width="600" height="750"></span><span class="tt">{e(ep["title"])}</span></a>' for ep in noted[:8])
+            + '</div><a class="more" href="g/#notes">코디 해설 전체 보기 ›</a></section>'
+            + '<section id="looks" style="display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px"><div class="label">영상 속 코디·아이템 링크 <span class="cnt"></span></div>'
             + '<input class="srch" type="search" placeholder="찾는 코디 검색 (예: 패딩, 코트, 네이비)" aria-label="코디 검색">' + chips
             + '<div class="grid">' + ("".join(tiles) or '<div class="empty"><b>곧 올라옵니다</b></div>') + '</div></section>'
             + f'<footer>{fmt(data.get("updated",""))} 업데이트{FOOT}</footer></div>' + FILTER_JS + '</body></html>')
@@ -359,10 +394,16 @@ def build() -> None:
         else:
             intro = (f'<p class="detail">{e(ep["title"])} 영상에 나온 룩 {len(ep["looks"])}개입니다. '
                      f'{e(names)}까지, 룩마다 실제로 구매할 수 있는 아이템 링크를 모았습니다.</p>')
-        page = (head(f'{ep["title"]} | 핏 아카이브', desc, f'e/{ep["id"]}.html', 1, ep["looks"][0]["img"])
+        nt = notes.get(ep["id"])
+        if nt:
+            intro = md(nt["intro"])
+            desc = first_sents(_re.sub(r"\s+", " ", nt["intro"]), 150)
+        page = (head(f'{ep["title"]} | 핏 아카이브', desc, f'e/{ep["id"]}.html', 1, ep["looks"][0]["img"], thin=not nt)
+                + (GUIDE_CSS if nt else "")
                 + '<div class="topbar"><a class="back" href="../">‹ 전체 코디로</a></div>'
                 + f'<article class="ep"><div><h1 style="font-size:18px">{e(ep["title"])}</h1>{meta(ep, 1)}</div>{intro}'
-                + "".join(look_html(L, i, 1) for i, L in enumerate(ep["looks"])) + "</article>"
+                + "".join(look_html(L, i, 1, nt["looks"].get(i + 1, "") if nt else "") for i, L in enumerate(ep["looks"]))
+                + (md(nt["end"]) if nt else "") + "</article>"
                 + (GUIDE_CSS + '<section style="display:flex;flex-direction:column;gap:10px"><div class="label">함께 보면 좋은 가이드</div>'
                    + guide_cards(related_guides(ep, guides), "../") + "</section>" if guides and ep.get("kind") != "release" else "")
                 + '<a class="homebtn" href="../">다른 코디 더 보기</a>' + actions() + "</div></body></html>")
@@ -387,12 +428,14 @@ def build() -> None:
         + GUIDE_CSS + '<div class="topbar"><a class="back" href="../">‹ 전체 코디로</a></div>'
         + '<article class="ep"><div><h1 style="font-size:20px">남자 코디 가이드</h1>'
         + '<p class="detail" style="margin-top:6px">매일 코디를 만들며 기준으로 삼는 원칙을 글로 정리했습니다. 옷을 고르고 입을 때 참고하세요.</p></div>'
-        + guide_cards(guides, "../") + f"</article><footer>{FOOT}</footer></div></body></html>", encoding="utf-8")
+        + guide_cards(guides, "../") + '<h2 class="gh" id="notes" style="scroll-margin-top:64px">코디 해설</h2><div class="glist">'
+        + "".join(f'<a class="gcard" href="../e/{e(ep["id"])}.html"><b>{e(ep["title"])}</b><span>{e(first_sents(notes[ep["id"]]["intro"].splitlines()[0]))}</span></a>' for ep in noted)
+        + f"</div></article><footer>{FOOT}</footer></div></body></html>", encoding="utf-8")
     # sitemap
     newest = max([ep["date"] for ep in eps] + [str(g.get("date", "")) for g in guides if g.get("date")])
     urls = ([(f"{SITE}/", newest), (f"{SITE}/about.html", ""), (f"{SITE}/privacy.html", ""), (f"{SITE}/g/", newest)]
             + [(f'{SITE}/g/{g["slug"]}.html', str(g.get("date", ""))) for g in guides]
-            + [(f'{SITE}/e/{ep["id"]}.html', ep["date"]) for ep in eps])
+            + [(f'{SITE}/e/{ep["id"]}.html', ep["date"]) for ep in noted])  # 구글에서 뺀 짧은 편은 사이트맵에도 넣지 않음
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls)
                                       + "</urlset>\n", encoding="utf-8")
