@@ -313,7 +313,8 @@ def related_guides(ep: dict, gs: list[dict]) -> list[dict]:
             "thermal-innerwear": ["기모", "발열", "내의", "이너", "한파"], "winter-shirt": ["옥스퍼드", "플란넬", "체크 셔츠", "코듀로이 셔츠", "데님 셔츠", "셔츠 레이어드", "셔츠 코디"],
             "outer-by-body-type": ["체형", "마른", "통통", "어깨", "발마칸", "체스터"], "winter-travel-packing": ["출장", "여행", "캐리어", "경량 패딩", "경량패딩", "공항"],
             "turtleneck-styling": ["터틀넥", "폴라", "모크넥", "하이넥"], "tall-men-styling": ["키 큰", "장신", "롱 코트", "롱코트", "비율"],
-            "cardigan-styling": ["가디건", "카디건", "숄칼라", "집업 니트"], "ma1-jacket-styling": ["항공점퍼", "항공 점퍼", "MA-1", "MA1", "블루종", "봄버"]}
+            "cardigan-styling": ["가디건", "카디건", "숄칼라", "집업 니트"], "ma1-jacket-styling": ["항공점퍼", "항공 점퍼", "MA-1", "MA1", "블루종", "봄버"],
+            "short-padding-styling": ["숏패딩", "숏 패딩", "푸퍼", "크롭 패딩"], "hoodie-layering": ["후드티", "후드 티", "후디", "후드 집업", "후드집업"]}
     hit = [g for g in gs if any(k in text for k in keys.get(g["slug"], []))]
     for g in gs:
         if len(hit) >= 2:
