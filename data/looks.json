@@ -2,6 +2,431 @@
   "updated": "2026-11-19",
   "episodes": [
     {
+      "id": "20270101-a",
+      "date": "2027-01-01",
+      "title": "한파에도 멋있는 2027년 남자 겨울 코디 no.80",
+      "topic": "겨울 코디",
+      "yt": "https://youtube.com/shorts/2heVxniVYDI",
+      "looks": [
+        {
+          "name": "크롭 패딩에 바지는 끝까지 넓게",
+          "img": "img/20270101_a_1.jpg",
+          "items": [
+            {
+              "name": "디안티플랫폼 퍼카라 크롭 푸퍼",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261116/7802761/7802761_17948133083642_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7802761"
+            },
+            {
+              "name": "제이엘브 하이넥 풀집업 니트",
+              "thumb": "https://image.msscdn.net/images/prd_img/20260814/7080945/detail_7080945_17878945946279_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7080945"
+            },
+            {
+              "name": "피아네르 기모 코듀로이 와이드",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261126/7896502/7896502_17956763925739_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7896502"
+            },
+            {
+              "name": "챔피온 캔버스 토트백",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260223/6039199/6039199_17750340322359_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6039199"
+            },
+            {
+              "name": "해칭룸 워시드 로고 캡",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260521/6529503/6529503_17795233029235_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6529503"
+            },
+            {
+              "name": "피렌체아뜨리에 처커 부츠",
+              "thumb": "https://image.msscdn.net/images/goods_img/20240813/4325325/4325325_17240336958981_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4325325"
+            }
+          ],
+          "plain": [
+            "카키 퍼카라 크롭 패딩",
+            "그레이 하이넥 집업 니트",
+            "브라운 코듀로이 와이드",
+            "차콜 캔버스 토트백",
+            "블루 워시드 볼캡",
+            "카멜 스웨이드 처카"
+          ]
+        },
+        {
+          "name": "민트 다운에 넥워머 끝까지 올리기",
+          "img": "img/20270101_a_2.jpg",
+          "items": [
+            {
+              "name": "디키즈 파고 후디드 다운",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260731/6968008/6968008_17944599823012_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6968008"
+            },
+            {
+              "name": "살로몬 칼더 플리스 하프집",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260804/6990691/6990691_17944625369112_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6990691"
+            },
+            {
+              "name": "엑스컨테이너 로우 와이드 데님",
+              "thumb": "https://image.msscdn.net/images/goods_img/20250811/5310288/5310288_17569608886549_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5310288"
+            },
+            {
+              "name": "디스이즈네버댓 노커프 비니",
+              "thumb": "https://image.msscdn.net/images/goods_img/20240904/4403428/4403428_17260287132048_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4403428"
+            },
+            {
+              "name": "로스트가든 팬텀 부츠",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260113/5888922/5888922_17694127770172_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5888922"
+            },
+            {
+              "name": "고요웨어 메리노 넥워머",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261015/7529049/7529049_17921351888491_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7529049"
+            }
+          ],
+          "plain": [
+            "민트 후드 다운",
+            "세이지 플리스 하프집업",
+            "생지 와이드 데님",
+            "네이비 비니",
+            "블랙 레이스업 부츠",
+            "블랙 넥워머"
+          ]
+        },
+        {
+          "name": "벤치 롱패딩에 후드·장갑으로 스트릿",
+          "img": "img/20270101_a_3.jpg",
+          "items": [
+            {
+              "name": "다이나핏 그라운드 벤치다운",
+              "thumb": "https://image.msscdn.net/images/goods_img/20250724/5270145/5270145_17663950412915_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5270145"
+            },
+            {
+              "name": "엘리메노 아트워크 기모 후드",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261001/7434552/7434552_17908221135440_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7434552"
+            },
+            {
+              "name": "그리쉬 벌룬핏 스웻팬츠",
+              "thumb": "https://image.msscdn.net/images/goods_img/20250902/5390641/5390641_17624159987610_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5390641"
+            },
+            {
+              "name": "라이프워크 하드 볼캡",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261208/7986319/7986319_17967209239817_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7986319"
+            },
+            {
+              "name": "위더로드 스노우 윈터 부츠",
+              "thumb": "https://image.msscdn.net/images/goods_img/20251113/5729995/5729995_17810732009266_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5729995"
+            },
+            {
+              "name": "사르토르 신슐레이트 가죽장갑",
+              "thumb": "https://image.msscdn.net/images/goods_img/20151124/284269/284269_16983831696869_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/284269"
+            }
+          ],
+          "plain": [
+            "블랙 롱패딩",
+            "그레이 그래픽 기모 후드",
+            "블랙 벌룬 스웻팬츠",
+            "블랙 볼캡",
+            "블랙 방한 부츠",
+            "블랙 가죽 장갑"
+          ]
+        },
+        {
+          "name": "캐시미어 코트 안에 경량 다운 한 겹",
+          "img": "img/20270101_a_4.jpg",
+          "items": [
+            {
+              "name": "던스트 캐시미어 3버튼 코트",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261002/7444204/7444204_17919523543527_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7444204"
+            },
+            {
+              "name": "파라점퍼스 알저 퀼팅 다운",
+              "thumb": "https://image.msscdn.net/images/goods_img/20251029/5658981/5658981_17617137843230_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5658981"
+            },
+            {
+              "name": "트래드클럽 베이직 폴라넥",
+              "thumb": "https://image.msscdn.net/images/goods_img/20240826/4369953/4369953_17567127210948_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4369953"
+            },
+            {
+              "name": "타일레 코어 워시 데님",
+              "thumb": "https://image.msscdn.net/images/goods_img/20241001/4479405/4479405_17288775525869_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4479405"
+            },
+            {
+              "name": "오래도 컬럼 워시드 부츠",
+              "thumb": "https://image.msscdn.net/images/prd_img/20261113/7791418/detail_7791418_17945560588836_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7791418"
+            },
+            {
+              "name": "드로우핏 울 스트라이프 머플러",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261014/7516115/7516115_17924813423114_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7516115"
+            }
+          ],
+          "plain": [
+            "그레이 캐시미어 롱코트",
+            "블랙 퀼팅 경량 다운",
+            "브라운 터틀넥 니트",
+            "연청 스트레이트 데님",
+            "블랙 워시드 레더 부츠",
+            "블랙 스트라이프 머플러"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20270101-b",
+      "date": "2027-01-01",
+      "title": "단정한데 따뜻한 남자 겨울 슬랙스 코디",
+      "topic": "슬랙스",
+      "yt": "https://youtube.com/shorts/W_43-tpbsJU",
+      "looks": [
+        {
+          "name": "스웨이드 패딩에 셔츠 밑단 레이어드",
+          "img": "img/20270101_b_1.jpg",
+          "items": [
+            {
+              "name": "너스 스웨이드 패딩 자켓",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260928/7409203/7409203_17905840250004_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7409203"
+            },
+            {
+              "name": "지크립 기모 오버핏 맨투맨",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261110/7756329/7756329_17943006925146_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7756329"
+            },
+            {
+              "name": "레테르코모 브러쉬 체크 셔츠",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260305/6086964/6086964_17726958551213_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6086964"
+            },
+            {
+              "name": "파브레가 울 블렌드 와이드 슬랙스",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260713/6830672/6830672_17949733555672_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6830672"
+            },
+            {
+              "name": "바찌 숏 골지 비니",
+              "thumb": "https://image.msscdn.net/images/goods_img/20240726/4276293/4276293_17219681354854_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4276293"
+            },
+            {
+              "name": "위더로드 카메룬 스웨이드 워커",
+              "thumb": "https://image.msscdn.net/images/goods_img/20241025/4559613/4559613_17307671777362_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4559613"
+            }
+          ],
+          "plain": [
+            "브라운 스웨이드 패딩",
+            "그레이 기모 맨투맨",
+            "스카이블루 체크 셔츠",
+            "블랙 울 와이드 슬랙스",
+            "레드 숏 비니",
+            "카멜 스웨이드 워커"
+          ]
+        },
+        {
+          "name": "머스타드 다운에 헤링본 울 슬랙스",
+          "img": "img/20270101_b_2.jpg",
+          "items": [
+            {
+              "name": "케이투 에어다이브 구스다운",
+              "thumb": "https://image.msscdn.net/images/goods_img/20250821/5351671/5351671_17676790213803_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5351671"
+            },
+            {
+              "name": "게인스보로 스퀘어 후드",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260210/6004455/6004455_17745070573812_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6004455"
+            },
+            {
+              "name": "블랭크룸 헤링본 울 트라우저",
+              "thumb": "https://image.msscdn.net/images/goods_img/20251022/5631001/5631001_17932744261642_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5631001"
+            },
+            {
+              "name": "제로 코어 비니",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260226/6058278/6058278_17726047748503_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6058278"
+            },
+            {
+              "name": "헌터 인트레피드 스노우 부츠",
+              "thumb": "https://image.msscdn.net/images/goods_img/20250919/5494859/5494859_17604868704795_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5494859"
+            },
+            {
+              "name": "에스에스알엘 플랩 버클백",
+              "thumb": "https://image.msscdn.net/images/goods_img/20210812/2059496/2059496_17561911973607_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/2059496"
+            }
+          ],
+          "plain": [
+            "머스타드 후드 구스다운",
+            "라이트그레이 후드티",
+            "그레이 헤링본 울 슬랙스",
+            "블랙 비니",
+            "블랙 숏 스노우 부츠",
+            "블랙 메신저백"
+          ]
+        },
+        {
+          "name": "롱다운 아래 기모 슬랙스·이어플랩 캡",
+          "img": "img/20270101_b_3.jpg",
+          "items": [
+            {
+              "name": "컬럼비아 락 롱 다운",
+              "thumb": "https://image.msscdn.net/images/goods_img/20251029/5658804/5658804_17816885720666_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5658804"
+            },
+            {
+              "name": "베리베인 밸런스 터틀넥",
+              "thumb": "https://image.msscdn.net/images/goods_img/20241128/4642203/4642203_17327862792952_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4642203"
+            },
+            {
+              "name": "스파오 웜 히든밴딩 슬랙스",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261022/7590231/7590231_17969661759225_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7590231"
+            },
+            {
+              "name": "골든선샤인 이어플랩 플리스캡",
+              "thumb": "https://image.msscdn.net/images/goods_img/20251104/5684773/5684773_17624115950319_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5684773"
+            },
+            {
+              "name": "커스텀무드 멜로우 스웨이드 첼시",
+              "thumb": "https://image.msscdn.net/images/goods_img/20241221/4677309/4677309_17347746278926_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4677309"
+            },
+            {
+              "name": "쿠어 캐시미어 블렌드 머플러",
+              "thumb": "https://image.msscdn.net/images/goods_img/20250923/5513305/5513305_17593028533030_500.png",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5513305"
+            }
+          ],
+          "plain": [
+            "블랙 후드 롱다운",
+            "크림 터틀넥 니트",
+            "차콜 기모 와이드 슬랙스",
+            "브라운 이어플랩 캡",
+            "올리브카키 스웨이드 첼시",
+            "브라운 머플러"
+          ]
+        },
+        {
+          "name": "울 코트 속 경량 패딩, 핀턱 슬랙스",
+          "img": "img/20270101_b_4.jpg",
+          "items": [
+            {
+              "name": "스파오 울블렌드 싱글 코트",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260916/7344849/7344849_17925588608205_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7344849"
+            },
+            {
+              "name": "엄브로X카시나 퀼팅 패딩",
+              "thumb": "https://image.msscdn.net/images/goods_img/20261202/7936165/7936165_17984276931809_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7936165"
+            },
+            {
+              "name": "버튼서울 하프집업 하이넥",
+              "thumb": "https://image.msscdn.net/images/goods_img/20250909/5424458/5424458_17586110785529_500.png",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/5424458"
+            },
+            {
+              "name": "트립르센스 핀턱 커브드 슬랙스",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260309/6102575/6102575_17739884229065_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/6102575"
+            },
+            {
+              "name": "데이워커 헨리2 안경",
+              "thumb": "https://image.msscdn.net/images/goods_img/20240312/3942709/3942709_17102217485920_500.png",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/3942709"
+            },
+            {
+              "name": "노버크 시그니처 라운디드 더비",
+              "thumb": "https://image.msscdn.net/images/goods_img/20250117/4727861/4727861_17393284320078_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/4727861"
+            },
+            {
+              "name": "애프터프레이 오디세이 주트백",
+              "thumb": "https://image.msscdn.net/images/goods_img/20260810/7034260/7034260_17949873808813_500.jpg",
+              "shop": "무신사",
+              "url": "https://www.musinsa.com/products/7034260"
+            }
+          ],
+          "plain": [
+            "차콜 울 싱글 코트",
+            "카키 퀼팅 경량 패딩",
+            "네이비 하프집업 니트",
+            "네이비 핀턱 와이드 슬랙스",
+            "블랙 뿔테 안경",
+            "블랙 더비 슈즈",
+            "레드 주트 토트백"
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261231-a",
       "date": "2026-12-31",
       "title": "영하에도 따뜻한 2026년 남자 겨울 코디 no.79",
