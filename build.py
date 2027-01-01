@@ -314,7 +314,8 @@ def related_guides(ep: dict, gs: list[dict]) -> list[dict]:
             "outer-by-body-type": ["체형", "마른", "통통", "어깨", "발마칸", "체스터"], "winter-travel-packing": ["출장", "여행", "캐리어", "경량 패딩", "경량패딩", "공항"],
             "turtleneck-styling": ["터틀넥", "폴라", "모크넥", "하이넥"], "tall-men-styling": ["키 큰", "장신", "롱 코트", "롱코트", "비율"],
             "cardigan-styling": ["가디건", "카디건", "숄칼라", "집업 니트"], "ma1-jacket-styling": ["항공점퍼", "항공 점퍼", "MA-1", "MA1", "블루종", "봄버"],
-            "short-padding-styling": ["숏패딩", "숏 패딩", "푸퍼", "크롭 패딩"], "hoodie-layering": ["후드티", "후드 티", "후디", "후드 집업", "후드집업"]}
+            "short-padding-styling": ["숏패딩", "숏 패딩", "푸퍼", "크롭 패딩"], "hoodie-layering": ["후드티", "후드 티", "후디", "후드 집업", "후드집업"],
+            "duffle-coat-styling": ["더플", "떡볶이", "토글"], "seollal-family-look": ["설날", "명절", "세배", "차례", "귀성", "처가", "시댁", "상견례"]}
     hit = [g for g in gs if any(k in text for k in keys.get(g["slug"], []))]
     for g in gs:
         if len(hit) >= 2:
